@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Aptics · Proposal · West Wyalong Solar Farm</title>
+<meta name="description" content="Aptics proposal: under-panel thermal and visual inspection of West Wyalong Solar Farm by autonomous ground rovers. Commercial in Confidence.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<style>
+@font-face{font-family:"Noto Sans";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/NotoSans-400.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/NotoSans-500.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/NotoSans-700.woff2) format("woff2")}
+:root{
+  --paper:#F5F7F2;--sensor:#3E8DB8;--forest:#4A6B42;--pine:#2F4A2B;--ink:#273026;
+  --t1:#E8EDE3;--t2:#CFD8CA;--t3:#B9C6B4;
+  --f:"Noto Sans",system-ui,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--f);background:var(--paper);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--sensor);font-weight:500}
+b,strong{font-weight:700}
+.wrap{max-width:1080px;margin:0 auto;padding:0 40px}
+section{padding:72px 0;border-top:1px solid var(--t2)}
+/* type scale (brand guide 04) */
+.lbl,.eyebrow,h2 .no,th,.k{font-size:12px;line-height:1.4;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+h1{font-size:56px;line-height:1.1;letter-spacing:-.01em;font-weight:700}
+h2{font-size:36px;line-height:1.15;letter-spacing:-.005em;font-weight:700;color:var(--pine);margin-bottom:20px}
+h2 .no{display:block;color:var(--forest);margin-bottom:8px}
+h3{font-size:20px;line-height:1.25;font-weight:700;color:var(--pine);margin-bottom:12px}
+p{max-width:720px}
+p+p{margin-top:16px}
+.sec{font-size:14px;line-height:1.5;color:var(--forest)}
+.eyebrow{color:var(--forest);margin-bottom:8px}
+.btn{display:inline-block;background:var(--pine);color:var(--paper);font:700 14px/1 var(--f);text-transform:uppercase;letter-spacing:.06em;padding:16px 28px;border-radius:999px;text-decoration:none;border:0;cursor:pointer}
+.btn.dk{background:var(--forest)}
+.btn:hover{filter:brightness(1.1)}
+ul.dots{list-style:none;max-width:760px}
+ul.dots li{position:relative;padding-left:20px;margin-top:10px}
+ul.dots li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--forest)}
+sup a{text-decoration:none;font-weight:700;padding:0 1px}
+
+/* nav */
+#nav{position:fixed;top:0;left:0;right:0;z-index:40;background:var(--pine);transform:translateY(-100%);transition:transform .3s}
+#nav.on{transform:none}
+#nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:20px}
+#nav img{height:26px;width:auto}
+#nav nav{display:flex;gap:20px;align-items:center}
+#nav a{color:var(--paper);text-decoration:none;font-size:14px;font-weight:500;opacity:.85}
+#nav a:hover{opacity:1}
+#nav .btn{padding:10px 18px;font-size:12px;opacity:1;color:var(--paper)}
+
+/* hero */
+.hero{background:var(--pine);color:var(--paper);padding-top:48px}
+.hero .logo{width:260px;height:auto;margin-bottom:48px}
+.hero .lbl{color:var(--t3);margin-bottom:16px}
+.hero h1{color:var(--paper)}
+.hero .sub{margin-top:18px;font-size:20px;line-height:1.4;color:var(--t3);max-width:680px}
+.hero .sub b{color:var(--paper)}
+.hero .acts{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero .acts .valid{font-size:14px;color:var(--t3)}
+.hero .ghost{background:transparent;border:1px solid var(--t3)}
+.herofig{margin-top:44px;position:relative}
+.herofig img{width:100%;height:340px;object-fit:cover}
+.herofig figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 0 12px;background:linear-gradient(transparent,rgba(39,48,38,.8));font-size:12px;color:var(--paper)}
+.band{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(245,247,242,.14)}
+.band>div{padding:28px 16px;text-align:center;border-right:1px solid rgba(245,247,242,.14)}
+.band>div:last-child{border-right:0}
+.band .v{font-size:36px;font-weight:700;line-height:1.15;color:var(--paper);font-variant-numeric:tabular-nums}
+.band .k{color:var(--t3);margin-top:6px}
+
+/* details */
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px}
+.meta>div{padding:14px 0;border-top:1px solid var(--t2)}
+.meta .k{color:var(--forest);margin-bottom:2px}
+section.first{border-top:0;padding-top:48px;padding-bottom:48px}
+
+/* summary */
+.sumgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start}
+.facts{display:grid;gap:10px}
+.facts div{background:var(--t1);border:1px solid var(--t2);border-radius:12px;padding:14px 18px}
+.facts .k{color:var(--forest)}
+
+/* timeline */
+section.tlsec{background:var(--paper)}
+.tlwrap{overflow-x:auto;margin-top:24px;border:1px solid var(--t2);border-radius:14px;background:var(--paper)}
+.tl{min-width:960px;padding:18px 22px 20px}
+.tr{display:grid;grid-template-columns:250px 1fr;align-items:center;min-height:44px;border-top:1px solid var(--t2);transition:opacity .25s}
+.tr.thead{border-top:0;min-height:30px}
+.tl-l{padding:4px 14px 4px 0;font-size:14px;line-height:1.25}
+.tl-l b{display:block;color:var(--ink)}
+.tl-l span{font-size:12px;color:var(--forest)}
+.tl-t{position:relative;height:44px}
+.thead .tl-t{height:44px}
+.tyr{position:absolute;top:2px;font-size:12px;font-weight:700;color:var(--pine);padding-left:5px}
+.tmo{position:absolute;top:22px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--forest);padding-left:5px;white-space:nowrap}
+.tmo.yr{color:var(--pine)}
+.tbody{position:relative}
+.tgrid{position:absolute;left:250px;right:0;top:0;bottom:0;pointer-events:none}
+.tg{position:absolute;top:0;bottom:0;border-left:1px solid var(--t2)}
+.tline{position:absolute;top:0;bottom:0;border-left:2px dashed var(--forest)}
+.tline em{position:absolute;bottom:-22px;left:-4px;font:700 11px/1 var(--f);text-transform:uppercase;letter-spacing:.08em;color:var(--forest);white-space:nowrap;font-style:normal}
+.tb{position:absolute;top:10px;height:24px;border-radius:6px;font-size:12px;font-weight:700;line-height:24px;padding:0 8px;white-space:nowrap;overflow:visible;color:var(--paper)}
+.tb.field{background:var(--pine)}
+.tb.res{background:var(--forest)}
+.tb.anal{background:var(--t3);color:var(--ink)}
+.tb.hand{background:var(--t1);border:1.5px dashed var(--pine);color:var(--pine);line-height:21px}
+.tm{position:absolute;top:0;height:44px;z-index:2}
+.tm i{position:absolute;top:15px;left:-7px;width:14px;height:14px;transform:rotate(45deg);background:var(--paper);border:2.5px solid var(--pine)}
+.tm.ms i{background:var(--pine)}
+.tm em{position:absolute;top:13px;left:12px;font:700 12px/18px var(--f);font-style:normal;color:var(--ink);white-space:nowrap}
+.tm.l em{left:auto;right:12px}
+.tlegend{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;font-size:12px;color:var(--forest)}
+.tlegend span{display:inline-flex;align-items:center;gap:6px}
+.tlegend i{display:inline-block;width:18px;height:10px;border-radius:3px}
+.tlegend .d{width:10px;height:10px;transform:rotate(45deg);border:2px solid var(--pine);border-radius:0;background:var(--paper)}
+.tl.sel .tr[data-dim]{opacity:.25}
+.tlnote{margin-top:22px;font-size:14px;color:var(--forest);max-width:900px}
+.tlsel{margin-top:8px;font-size:14px;font-weight:700;color:var(--pine)}
+
+/* site */
+.spec{display:grid;grid-template-columns:repeat(2,1fr);gap:0 32px;max-width:960px}
+.spec>div{padding:12px 0;border-top:1px solid var(--t2)}
+.spec .k{color:var(--forest)}
+.src{margin-top:14px;font-size:14px;color:var(--forest);max-width:900px}
+
+/* missions */
+.missions{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:24px}
+.mc{background:var(--t1);border:1px solid var(--t2);border-radius:14px;padding:20px 22px}
+.mc .tag{display:inline-block;background:var(--pine);color:var(--paper);font:700 12px/1 var(--f);letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:999px;margin-bottom:12px}
+.mc h3{margin-bottom:8px}
+.mc p{font-size:14px;line-height:1.5}
+.mc p+p{margin-top:6px}
+.mc .k{color:var(--forest);margin-right:6px}
+.mc.res{border:2px solid var(--forest)}
+.figs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.figs figure{background:var(--t1);border:1px solid var(--t2);border-radius:14px;overflow:hidden}
+.figs img{width:100%;height:150px;object-fit:cover}
+.figs figcaption{padding:10px 14px 12px;font-size:14px;line-height:1.4}
+.figs .k{color:var(--forest);display:block}
+
+/* deliverables */
+.video{margin-top:24px;max-width:760px}
+.video .frame{position:relative;padding-bottom:56.25%;height:0;border-radius:14px;overflow:hidden;background:var(--pine)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .poster{display:none}
+.video .cap{margin-top:8px;font-size:14px;color:var(--forest)}
+
+/* options */
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
+.opt{position:relative;display:block;cursor:pointer}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;z-index:2}
+.card{height:100%;background:#fff;border:1.5px solid var(--t2);border-radius:14px;padding:20px 18px;display:flex;flex-direction:column;gap:4px;transition:border-color .2s,box-shadow .2s}
+.opt:hover .card{border-color:var(--forest)}
+.opt input:focus-visible+.card{outline:3px solid var(--sensor);outline-offset:2px}
+.opt input:checked+.card{border-color:var(--pine);box-shadow:0 0 0 2px var(--pine)}
+.card .k{color:var(--forest)}
+.card .p{font-size:28px;font-weight:700;line-height:1.2;color:var(--pine)}
+.card .g{font-size:12px;color:var(--forest)}
+.card .s{margin-top:8px;font-size:14px;line-height:1.45;font-weight:500}
+.card .left{margin-top:auto;padding-top:12px;font-size:14px;line-height:1.4;border-top:1px solid var(--t2)}
+.card .left b{color:var(--pine)}
+.badge{align-self:flex-start;background:var(--forest);color:var(--paper);font:700 11px/1 var(--f);letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;margin-bottom:6px}
+.badge.ph{visibility:hidden}
+.opt.resi .card{background:var(--t1)}
+.why{margin-top:16px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.why div{background:var(--pine);color:var(--paper);border-radius:14px;padding:16px 18px;font-size:14px;line-height:1.5}
+.why b{display:block;font-size:16px;margin-bottom:4px}
+.tblwrap{overflow-x:auto;margin-top:28px}
+table.cmp{width:100%;min-width:820px;border-collapse:collapse;font-size:14px;line-height:1.45}
+.cmp th,.cmp td{padding:10px 12px;border-top:1px solid var(--t2);vertical-align:top;text-align:left}
+.cmp thead th{color:var(--pine);border-top:0;padding-bottom:8px}
+.cmp thead th small{display:block;font-size:11px;color:var(--forest);letter-spacing:.08em}
+.cmp tbody th{color:var(--forest);width:150px}
+.cmp td.res{background:rgba(232,237,227,.6)}
+.cmp td.on,.cmp th.on{background:var(--t1);box-shadow:inset 2px 0 0 var(--pine),inset -2px 0 0 var(--pine)}
+.cmp thead th.on{box-shadow:inset 2px 0 0 var(--pine),inset -2px 0 0 var(--pine),inset 0 2px 0 var(--pine);border-radius:8px 8px 0 0}
+.cmp tr.last .on{box-shadow:inset 2px 0 0 var(--pine),inset -2px 0 0 var(--pine),inset 0 -2px 0 var(--pine)}
+.cmp tr.hl td,.cmp tr.hl th{font-weight:700;color:var(--pine)}
+.fine{margin-top:12px;font-size:14px;color:var(--forest);max-width:900px}
+
+/* terms */
+.terms{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+.tc{background:var(--t1);border:1px solid var(--t2);border-radius:12px;padding:16px 18px;font-size:14px;line-height:1.5}
+.tc .k{color:var(--forest);display:block;margin-bottom:4px}
+.tc.wide{grid-column:1/-1;border:2px solid var(--pine);background:#fff}
+
+/* why aptics */
+.aboutfig{margin-top:24px;border-radius:14px;overflow:hidden}
+.aboutfig img{width:100%;height:300px;object-fit:cover;object-position:center 60%}
+.aboutfig figcaption{font-size:14px;color:var(--forest);padding-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:28px;border-top:1px solid var(--t2);padding-top:20px}
+.stats .v{font-size:44px;font-weight:700;line-height:1.1;color:var(--pine);letter-spacing:-.01em}
+.stats .k{color:var(--forest);margin-bottom:6px}
+.stats p{font-size:14px}
+.team{display:grid;grid-template-columns:repeat(7,1fr);gap:18px;margin-top:16px}
+.team img{width:100%;aspect-ratio:1;border-radius:50%;max-width:140px}
+.team b{display:block;margin-top:10px;font-size:14px;line-height:1.3}
+.team span{display:block;font-size:12px;color:var(--forest);line-height:1.4}
+
+/* accept + footer */
+section.accept{background:var(--pine);color:var(--paper);border-top:0}
+.accept h2{color:var(--paper)}
+.accept p{color:var(--t3)}
+.accept .sel{margin-top:20px;border:1px solid rgba(245,247,242,.25);border-radius:12px;padding:14px 18px;max-width:720px}
+.accept .sel .k{color:var(--t3)}
+.accept .sel div+div{margin-top:4px;color:var(--paper);font-weight:500}
+.accept .btn{margin-top:22px}
+.accept .contact{margin-top:26px;font-size:14px;color:var(--t3)}
+.accept .contact b{color:var(--paper)}
+.accept .contact a{color:var(--paper)}
+footer{background:var(--pine);border-top:1px solid rgba(245,247,242,.14);padding:28px 0 48px;color:var(--t3);font-size:12px;line-height:1.6}
+footer .wrap{display:flex;gap:28px;align-items:flex-start}
+footer img{width:160px;height:auto;flex:none}
+
+/* gate */
+#gate{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:var(--pine);padding:20px}
+.gatecard{width:min(420px,100%);color:var(--paper)}
+.gatecard img{width:220px;height:auto;margin-bottom:34px}
+.gatecard .lbl{color:var(--t3);margin-bottom:12px}
+.gatecard h3{font-size:28px;line-height:1.2;color:var(--paper)}
+.gatecard p{margin-top:10px;font-size:14px;color:var(--t3)}
+.gatecard label{display:block;margin:20px 0 6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
+.gatecard input{width:100%;padding:13px 15px;border-radius:10px;border:1px solid rgba(245,247,242,.25);background:rgba(245,247,242,.07);color:var(--paper);font:inherit;font-size:16px;outline:none}
+.gatecard input:focus{border-color:var(--paper)}
+.gatecard .btn{width:100%;margin-top:22px;background:var(--forest)}
+.gatemsg{margin-top:12px;font-size:14px;min-height:20px;color:var(--paper)}
+.hidden{display:none!important}
+
+/* to-be-confirmed chip and checklist */
+.tbc{display:inline-block;background:#FFE566;color:var(--ink);font:700 11px/1.3 var(--f);letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;white-space:nowrap;vertical-align:middle}
+table.cmp.chk{min-width:0}
+table.chk th:first-child{width:34%}
+.terms .tc:last-child:nth-child(odd){grid-column:1/-1}
+@media screen and (max-width:900px){.team{grid-template-columns:repeat(4,1fr)}}
+@media screen and (max-width:520px){.team{grid-template-columns:repeat(2,1fr)}}
+@media screen and (max-width:900px){.band>div:nth-child(-n+2){border-bottom:1px solid rgba(245,247,242,.14)}}
+@media screen and (max-width:520px){.band .v{font-size:30px;white-space:nowrap}.chk th,.chk td{padding:8px 4px;font-size:11px;letter-spacing:0;overflow-wrap:break-word}table.chk th:first-child{width:31%}table.chk{table-layout:fixed}.chk .mk{gap:3px;font-size:12px}.chk .mk svg{width:10px;height:10px}.chk thead th{font-size:10px}}
+.chk td{width:22%}
+.mk{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--pine);white-space:nowrap}
+.mk svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.mk.no{color:#8A3B2E}.mk.part{color:var(--forest)}
+.chk small{display:block;font-size:12px;color:var(--forest);line-height:1.35}
+
+@media screen and (max-width:900px){
+  .badge.ph{display:none}
+  .wrap{padding:0 20px} section{padding:56px 0}
+  h1{font-size:40px} h2{font-size:28px}
+  .band{grid-template-columns:repeat(2,1fr)} .band>div:nth-child(2){border-bottom:0;border-right:0}
+  .meta,.sumgrid,.spec,.missions,.figs,.why,.terms,.stats{grid-template-columns:1fr}
+  .opts{grid-template-columns:1fr 1fr} .team{grid-template-columns:repeat(2,1fr)}
+  #nav nav a:not(.btn){display:none}
+  footer .wrap{flex-direction:column}
+}
+@media screen and (max-width:520px){.opts{grid-template-columns:1fr}}
+
+@page{size:A4;margin:12mm 12mm 14mm}
+@page wide{size:A4 landscape;margin:10mm 12mm}
+@media print{
+  html,body{background:var(--paper)}
+  body{font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #nav,#gate,.noprint,.video .frame iframe{display:none!important}
+  #page{display:block!important}
+  .wrap{max-width:none;padding:0}
+  section{padding:22px 0;break-inside:auto}
+  .hero{padding-top:20px}
+  .hero .wrap,.accept .wrap,footer .wrap,.band{padding-left:6mm;padding-right:6mm}
+  .herofig img{height:250px}
+  section.tlsec{page:wide;break-before:page;background:var(--paper);border-top:0;padding-top:0}
+  .tlwrap{overflow:visible}.tl{min-width:0}
+  .mc,.tc,.figs figure,.card,.why div,.facts div,.stats>div,.team>div,tr{break-inside:avoid}
+  h2{break-after:avoid;break-inside:avoid}
+  .video .frame{padding-bottom:0;height:auto;background:none}
+  .video .poster{display:block;border-radius:14px;overflow:hidden;max-width:460px}
+  .tblwrap{overflow:visible} table.cmp{min-width:0;font-size:9.5pt}
+  .cmp th,.cmp td{padding:6px 8px}
+  table.cmp,.opts,.why,section.first .meta,.sumgrid,section.accept,footer,.aboutfig,.stats{break-inside:avoid}
+  footer{padding:14px 0 16px;break-before:avoid}
+  .video{margin-top:12px}.video .poster{max-width:280px!important}
+  .team img{max-width:90px!important}
+  section.accept{padding:22px 0}
+  section.tlsec h2{margin-bottom:6px;font-size:28px}
+  section.tlsec .tlwrap{margin-top:10px}
+  .tl{padding:10px 16px 12px}
+  .tr{min-height:38px}.tl-t{height:38px}.tm{height:38px}.tb{top:8px;height:22px}.tm i{top:12px}.tm em{top:10px}
+  .tlnote{margin-top:10px;font-size:9.5pt}
+  .tlegend{margin-top:8px}
+  .herofig img{height:220px}
+  .band .v{font-size:22px;white-space:nowrap}.band>div{padding:16px 10px}
+  .hero .logo{margin-bottom:28px}
+  .meta>div{padding:8px 0}
+  section.first{padding:16px 0}
+  .figs img{height:120px}
+  .aboutfig img{height:220px}
+  .team img{max-width:110px}
+  .opt input{display:none}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+
+<!-- GATE: client-side only. It discourages casual access; it is not security. -->
+<div id="gate">
+  <div class="gatecard">
+    <img src="aptics-full-lockup-color.png" alt="Aptics, Adaptive Cognition">
+    <div class="lbl">West Wyalong Solar Farm · Commercial in Confidence</div>
+    <h3>Under-panel thermal and visual inspection proposal</h3>
+    <p>Enter your work email and your access code fills in automatically.</p>
+    <label for="g-email">Work email</label>
+    <input id="g-email" type="email" autocomplete="email" placeholder="name@company.com.au">
+    <label for="g-key">Access key</label>
+    <input id="g-key" type="text" placeholder="WSTWYSF-••••" autocapitalize="characters" autocomplete="off">
+    <button id="g-go" class="btn" type="button">Open the proposal</button>
+    <div class="gatemsg" id="g-msg"></div>
+  </div>
+</div>
+
+<div id="page" class="hidden">
+<div id="nav"><div class="wrap">
+  <img src="aptics-full-lockup-color.png" alt="Aptics">
+  <nav>
+    <a href="#scope">Scope</a><a href="#investment">Options</a><a href="#timeline">Timeline</a><a href="#terms">Terms</a>
+    <a href="20261210_APT_West-Wyalong-Solar-Farm-Proposal_v1.pdf" download>PDF</a>
+    <a class="btn" href="#accept">Site visit</a>
+  </nav>
+</div></div>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="aptics-full-lockup-color.png" alt="Aptics, Adaptive Cognition">
+    <div class="lbl">Proposal · 10 December 2026 · Commercial in Confidence</div>
+    <h1>Under-panel thermal<br>and visual inspection</h1>
+    <p class="sub"><b>West Wyalong Solar Farm</b>, NSW. Find overheating connectors and fire risks before they become faults or downtime.</p>
+    <div class="acts">
+      <a class="btn dk noprint" href="20261210_APT_West-Wyalong-Solar-Farm-Proposal_v1.pdf" download>Download PDF</a>
+      <a class="btn ghost noprint" href="#investment">See the options</a>
+      <span class="valid">Valid until <span class="tbc">to be confirmed</span></span>
+    </div>
+  </div>
+  <figure class="herofig">
+    <img src="west-wyalong-aerial.jpg" alt="Aerial view of West Wyalong Solar Farm">
+    <figcaption><div class="wrap">Aerial view of West Wyalong Solar Farm.</div></figcaption>
+  </figure>
+  <div class="band">
+    <div><div class="v">107 MWp</div><div class="k">DC capacity</div></div>
+    <div><div class="v">200,284</div><div class="k">PV modules</div></div>
+    <div><div class="v">425</div><div class="k">Combiner boxes</div></div>
+    <div><div class="v">15</div><div class="k">Power conversion units</div></div>
+  </div>
+</header>
+
+<section class="first">
+  <div class="wrap">
+    <div class="meta">
+      <div><div class="k">Prepared for</div>Quintas Energy</div>
+      <div><div class="k">Attention</div>Priya Karthikeyan</div>
+      <div><div class="k">Site</div>West Wyalong Solar Farm, NSW (AEMO unit WSTWYSF1)</div>
+      <div><div class="k">Prepared by</div>Phillip Wagstaff, Head of Commercial, Aptics</div>
+      <div><div class="k">Contact</div>+61 478 877 779 · <a href="mailto:phillip@aptics.energy">phillip@aptics.energy</a></div>
+      <div><div class="k">Valid until</div><span class="tbc">to be confirmed</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="summary">
+  <div class="wrap sumgrid">
+    <div>
+      <h2><span class="no">01</span>Summary</h2>
+      <p>West Wyalong Solar Farm has had MC4 connectors overheat and melt, and a recent grass fire is potentially associated with these defects. Summer is here, so you have asked for the condition of the connectors across the site as a priority.</p>
+      <p>There are more than 200,000 connector joints under the modules <span class="tbc">count to be confirmed</span>, out of sight from above and slow to check by hand. Aptics proposes a thermal and visual inspection from underneath with autonomous ground rovers. Each finding is rated, located to its string and listed for your repair crew, ranked by priority.</p>
+      <p><b>The ask:</b> confirm the site visit on 16 December 2026.</p>
+    </div>
+    <div class="facts">
+      <div><span class="k">Process</span><br>Site visit, quote, sign, induction, fieldwork, report, repairs, re-scan</div>
+      <div><span class="k">Scope</span><br>MC4 connectors, terminations and junction boxes, thermal and visual</div>
+      <div><span class="k">Timeframe</span><br>Site visit 16 December 2026<br>Start third week of January 2027<br>Report turnaround 14 business days</div>
+    </div>
+  </div>
+</section>
+
+<section id="site">
+  <div class="wrap">
+    <h2><span class="no">02</span>Site and objectives</h2>
+    <div class="spec">
+      <div><div class="k">Capacity</div>107 MWp DC · 90 MW AC</div>
+      <div><div class="k">Modules</div>200,284 bifacial, on single-axis trackers</div>
+      <div><div class="k">Strings</div><span class="tbc">to be confirmed</span></div>
+      <div><div class="k">Combiner boxes and power conversion</div>425 combiner boxes; 15 power conversion units</div>
+      <div><div class="k">Connectors</div>MC4; make <span class="tbc">to be confirmed</span></div>
+      <div><div class="k">Owner</div>Aula Energy</div>
+    </div>
+    <p class="src">Figures to be confirmed against as-built drawings.</p>
+    <h3 style="margin-top:28px">Objectives</h3>
+    <p>Quintas Energy's request: “West Wyalong Solar Farm has experienced overheating and melting of MC4 connectors, with a recent grass fire potentially associated with these defects. We would like to assess the overall condition of the MC4 connectors across the site.”</p>
+    <ul class="dots">
+      <li>Find hotspots, elevated temperatures and poor connections across the DC system.</li>
+      <li>Give a condition assessment of the MC4 connectors and other DC connections across the site.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="checklist">
+  <div class="wrap">
+    <h2><span class="no">03</span>Why look from underneath</h2>
+    <p>The connectors you are concerned about sit beneath the modules. Here is how three ways of checking them compare.</p>
+    <div class="tblwrap">
+      <table class="cmp chk"><thead><tr><th></th><th>Aptics under-panel rover</th><th>Aerial drone survey</th><th>Manual spot check</th></tr></thead><tbody><tr><th>Views connectors from underneath</th><td class="res"><span class="mk"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3.5 3.5L12 3.5"/></svg>Yes</span></td><td><span class="mk no"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg>No</span></td><td><span class="mk"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3.5 3.5L12 3.5"/></svg>Yes</span></td></tr><tr><th>Covers every row, not a sample</th><td class="res"><span class="mk"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3.5 3.5L12 3.5"/></svg>Yes</span><small>Options B to D; A covers 50 MW</small></td><td><span class="mk"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3.5 3.5L12 3.5"/></svg>Yes</span></td><td><span class="mk no"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg>No</span></td></tr><tr><th>Thermal and visual image of the same connector</th><td class="res"><span class="mk"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3.5 3.5L12 3.5"/></svg>Yes</span></td><td><span class="mk no"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg>No</span></td><td><span class="mk part"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10"/></svg>Partly</span></td></tr><tr><th>Findings located to string and position</th><td class="res"><span class="mk"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3.5 3.5L12 3.5"/></svg>Yes</span></td><td><span class="mk part"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10"/></svg>Partly</span></td><td><span class="mk part"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10"/></svg>Partly</span></td></tr><tr><th>Ranked by fire risk</th><td class="res"><span class="mk"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3.5 3.5L12 3.5"/></svg>Yes</span></td><td><span class="mk part"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10"/></svg>Partly</span></td><td><span class="mk part"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10"/></svg>Partly</span></td></tr><tr><th>Repeatable for a re-check</th><td class="res"><span class="mk"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3.5 3.5L12 3.5"/></svg>Yes</span></td><td><span class="mk"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3.5 3.5L12 3.5"/></svg>Yes</span></td><td><span class="mk part"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10"/></svg>Partly</span></td></tr><tr><th>No person along live DC rows</th><td class="res"><span class="mk"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3.5 3.5L12 3.5"/></svg>Yes</span></td><td><span class="mk"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3.5 3.5L12 3.5"/></svg>Yes</span></td><td><span class="mk no"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg>No</span></td></tr></tbody></table>
+    </div>
+    <p class="fine">Checking connectors by hand also takes more labour and cost, and fatigue or human error can leave defects missed or recorded in the wrong place. A rover makes the same pass the same way each time.</p>
+  </div>
+</section>
+
+<section id="scope">
+  <div class="wrap">
+    <h2><span class="no">04</span>Scope: four missions</h2>
+    <p>Mission 1 answers your priority: MC4 connectors, terminations and junction boxes. Missions 2 to 4 go further, depending on the option you choose.</p>
+    <p>Rovers drive under the panels and record thermal and visual data in one pass. Coverage is tracked field by field and string by string against your drawings and KML layout. A <i>pass</i> means one physical trip of the rover over the site.</p>
+    <div class="missions">
+      <div class="mc"><span class="tag">Mission 1</span><h3>Fire risk</h3>
+        <p><span class="k">Looks at</span>MC4 connectors (make <span class="tbc">to be confirmed</span>), terminations, junction and diode boxes, wiring looms, visible wear.</p>
+        <p><span class="k">Finds</span>Hot, melted or damaged MC4s under load.</p>
+        <p><span class="k">Ranks</span>Findings by risk.</p>
+        <p><span class="k">When</span>Peak solar hours, run first.</p></div>
+      <div class="mc"><span class="tag">Mission 2</span><h3>Panel damage</h3>
+        <p><span class="k">Looks at</span>Failed cells and modules, from beneath the bifacial modules.</p>
+        <p><span class="k">When</span>Early morning or late afternoon, timed to tracker angle.</p></div>
+      <div class="mc"><span class="tag">Mission 3</span><h3>Early cell failure</h3>
+        <p><span class="k">Looks at</span>Cells failing but not yet failed, so they can be watched or replaced first.</p>
+        <p><span class="k">How</span>A full-site rover pass after Mission 2.</p></div>
+      <div class="mc res"><span class="tag">Mission 4</span><h3>Resident monitoring</h3>
+        <p><span class="k">Baseline</span>C and D: both rovers run a full-site baseline pass, including combiner boxes.</p>
+        <p><span class="k">After the baseline</span>D: one rover stays for further full-site passes for 7 months, at a cadence agreed with Quintas Energy.</p>
+        <p><span class="k">Every pass</span>Scans combiner boxes from outside, so fewer are opened live.</p></div>
+    </div>
+    <div class="figs">
+      <figure><img src="thermal-terminations.jpg" alt="Thermal image of terminations with detection boxes" loading="lazy"><figcaption><span class="k">Thermal</span>Terminations running hot</figcaption></figure>
+      <figure><img src="thermal-junction.jpg" alt="Thermal image of a junction box" loading="lazy"><figcaption><span class="k">Thermal</span>Junction box, logged to its string</figcaption></figure>
+      <figure><img src="mc4-underpanel.jpg" alt="Under-panel view with an MC4 connector highlighted" loading="lazy"><figcaption><span class="k">Visual</span>MC4 connector seen from below</figcaption></figure>
+    </div>
+    <p class="fine">Example images from other sites, shown in Aptics colours. They say nothing about the condition of West Wyalong.</p>
+  </div>
+</section>
+
+<section id="deliverables">
+  <div class="wrap">
+    <h2><span class="no">05</span>Deliverables</h2>
+    <ul class="dots">
+      <li><b>Findings report</b> for each field stage within 14 business days: each finding rated, with field, string, location and image, listed for your repair crew, ranked by priority.</li>
+      <li><b>Aptics Console</b> for the users you nominate, until 12 months after the deployment ends (for D, after the resident period).</li>
+      <li><b>Hosting</b> onshore in Australia.</li>
+    </ul>
+    <div class="video">
+      <div class="frame">
+        <iframe src="https://www.loom.com/embed/4a507e1e23ad40ddba2cea0fb5671a9b" title="Aptics Console walkthrough" loading="lazy" allowfullscreen></iframe>
+        <a class="poster" href="https://www.loom.com/share/4a507e1e23ad40ddba2cea0fb5671a9b"><img src="loom-poster.png" alt="Aptics Console walkthrough video"></a>
+      </div>
+      <p class="cap">Console walkthrough. <a href="https://www.loom.com/share/4a507e1e23ad40ddba2cea0fb5671a9b" target="_blank" rel="noopener">Open on Loom</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="investment">
+  <div class="wrap">
+    <h2><span class="no">06</span>Your options</h2>
+    <p>Each option builds on the last: B covers the full site and adds Mission 2; C adds Mission 3 and a baseline pass; D then keeps one rover resident for 7 months.</p>
+    <p class="fine">Pricing confirmed after the site visit on 16 December 2026. A re-scan after your repairs: <span class="tbc">to be confirmed</span>.</p>
+    <div class="tblwrap">
+      <table class="cmp" id="cmp"><thead><tr><th></th><th data-col="A">Option A</th><th data-col="B">Option B</th><th data-col="C">Option C</th><th data-col="D">Option D<small>Resident rover</small></th></tr></thead><tbody><tr><th>Price</th><td data-col="A">Subject to site visit</td><td data-col="B">Subject to site visit</td><td data-col="C">Subject to site visit</td><td data-col="D" class=res>Subject to site visit</td></tr><tr><th>Coverage</th><td data-col="A">First 50 MW, chosen with you</td><td data-col="B">Full site, 107 MWp</td><td data-col="C">Full site, 107 MWp</td><td data-col="D" class=res>Full site, 107 MWp</td></tr><tr><th>Missions</th><td data-col="A">1</td><td data-col="B">1 and 2</td><td data-col="C">1, 2, 3 and baseline pass</td><td data-col="D" class=res>1, 2, 3, baseline, then 4 for 7 months</td></tr><tr><th>Full-site passes</th><td data-col="A">1 (over 50 MW)</td><td data-col="B">2</td><td data-col="C">4, incl. baseline with combiner boxes</td><td data-col="D" class=res>4, then more at an agreed cadence; combiner boxes on every resident pass</td></tr><tr><th>On site</th><td data-col="A">21 days, 18 Jan–7 Feb 2027</td><td data-col="B">69 days, 18 Jan–27 Mar 2027</td><td data-col="C">Two rovers, 18 Jan–2 Jun 2027</td><td data-col="D" class=res>As C, then one resident rover for 7 months</td></tr><tr><th>Reports</th><td data-col="A">25 Feb 2027</td><td data-col="B">12 Mar, 16 Apr 2027</td><td data-col="C">12 Mar, 16 Apr, 19 May; baseline 16 Jun 2027</td><td data-col="D" class=res>As C, plus a short report after each later pass</td></tr><tr><th>Console access to</th><td data-col="A">12 months after fieldwork</td><td data-col="B">12 months after fieldwork</td><td data-col="C">12 months after fieldwork</td><td data-col="D" class=res>12 months after the resident period</td></tr><tr><th>Credited to term</th><td data-col="A">Option price</td><td data-col="B">Option price</td><td data-col="C">Option price</td><td data-col="D" class=res>Option price</td></tr><tr class="last"><th>Term starts</th><td data-col="A">On signing the three-year contract</td><td data-col="B">On signing the three-year contract</td><td data-col="C">After the baseline report</td><td data-col="D" class=res>After the resident period</td></tr></tbody></table>
+    </div>
+    <p class="fine">All prices in AUD, excluding GST. Mobilisation is charged at cost plus 10%, estimated before signing and not exceeded without your approval. The three-year term is thermal and visual inspection only (no vegetation management). The option price is credited in full if the three-year contract is signed within 30 days of your final report. Mobilisation is not credited.</p>
+  </div>
+</section>
+
+<section id="timeline" class="tlsec">
+  <div class="wrap">
+    <h2><span class="no">07</span>Timeline</h2>
+    <p>The site visit on 16 December 2026 comes first. Two rovers and one Aptics field engineer cover the full site on every mission and on the baseline pass. For Option D, one rover then stays resident.</p>
+    <div class="tlwrap"><div class="tl" id="tl"><div class="tr thead"><div class="tl-l"></div><div class="tl-t"><span class="tmo" style="left:0.0%">Dec</span><span class="tyr" style="left:0.0%">2026</span><span class="tmo yr" style="left:7.26%">Jan</span><span class="tyr" style="left:7.26%">2027</span><span class="tmo" style="left:14.52%">Feb</span><span class="tmo" style="left:21.08%">Mar</span><span class="tmo" style="left:28.34%">Apr</span><span class="tmo" style="left:35.36%">May</span><span class="tmo" style="left:42.62%">Jun</span><span class="tmo" style="left:49.65%">Jul</span><span class="tmo" style="left:56.91%">Aug</span><span class="tmo" style="left:64.17%">Sep</span><span class="tmo" style="left:71.19%">Oct</span><span class="tmo" style="left:78.45%">Nov</span><span class="tmo" style="left:85.48%">Dec</span><span class="tmo yr" style="left:92.74%">Jan</span><span class="tyr" style="left:92.74%">2028</span></div></div><div class="tbody"><div class="tgrid"><span class="tg" style="left:0.0%"></span><span class="tg" style="left:7.26%"></span><span class="tg" style="left:14.52%"></span><span class="tg" style="left:21.08%"></span><span class="tg" style="left:28.34%"></span><span class="tg" style="left:35.36%"></span><span class="tg" style="left:42.62%"></span><span class="tg" style="left:49.65%"></span><span class="tg" style="left:56.91%"></span><span class="tg" style="left:64.17%"></span><span class="tg" style="left:71.19%"></span><span class="tg" style="left:78.45%"></span><span class="tg" style="left:85.48%"></span><span class="tg" style="left:92.74%"></span><span class="tline" style="left:11.24%"></span></div><div class="tr" data-opt="ALL"><div class="tl-l"><b>Contract</b></div><div class="tl-t"><span class="tm ms r" style="left:3.51%"><i></i><em>Contract signed</em></span></div></div><div class="tr" data-opt="A"><div class="tl-l"><b>Option A only</b><span>Mission 1 on 50 MW · field 18 Jan–7 Feb</span></div><div class="tl-t"><span class="tb field" style="left:11.24%;width:4.920000000000002%"></span><span class="tm rep r" style="left:20.14%"><i></i><em>Report 25 Feb</em></span></div></div><div class="tr" data-opt="BCD"><div class="tl-l"><b>Mission 1</b><span>Fire risk · full site, 18 Jan–22 Feb</span></div><div class="tl-t"><span class="tb field" style="left:11.24%;width:8.43%"></span><span class="tm rep r" style="left:23.65%"><i></i><em>Report 12 Mar</em></span></div></div><div class="tr" data-opt="BCD"><div class="tl-l"><b>Mission 2</b><span>Panel damage · full site, 23 Feb–27 Mar</span></div><div class="tl-t"><span class="tb field" style="left:19.67%;width:7.73%"></span><span class="tm rep r" style="left:31.85%"><i></i><em>Report 16 Apr</em></span></div></div><div class="tr" data-opt="CD"><div class="tl-l"><b>Mission 3</b><span>Early cell failure · full site, 28 Mar–29 Apr</span></div><div class="tl-t"><span class="tb field" style="left:27.40%;width:7.729999999999997%"></span><span class="tm rep r" style="left:39.58%"><i></i><em>Report 19 May</em></span></div></div><div class="tr" data-opt="CD"><div class="tl-l"><b>Baseline pass (C, D)</b><span>Full site + combiner boxes, 30 Apr–2 Jun</span></div><div class="tl-t"><span class="tb field" style="left:35.13%;width:7.960000000000001%"></span><span class="tm rep r" style="left:46.13%"><i></i><em>Report 16 Jun</em></span></div></div><div class="tr" data-opt="D"><div class="tl-l"><b>Resident rover (D)</b><span>After the baseline, Quintas Energy's direction</span></div><div class="tl-t"><span class="tb res" style="left:43.09%;width:50.12%">Passes at an agreed cadence for 7 months</span></div></div></div></div></div>
+    <div class="tlegend">
+      <span><i style="background:var(--pine)"></i>Field, two rovers</span>
+      <span><i style="background:var(--forest)"></i>Resident rover</span>
+            <span><i class="d"></i>Report due</span>
+      <span><i style="width:0;height:14px;border-left:2px dashed var(--forest);border-radius:0"></i>Mobilise week of 18 Jan 2027</span>
+    </div>
+    <p class="tlnote">Dates are conservative estimates for a start in the third week of January 2027. Each report follows within 14 business days of its field stage.</p>
+  </div>
+</section>
+
+<section id="terms">
+  <div class="wrap">
+    <h2><span class="no">08</span>Key terms</h2>
+    <p class="sec">The contract will reflect these terms and binds only once signed by both parties. Contracting entity: Aptics Aus Pty Ltd, ABN 38 701 578 207.</p>
+    <div class="terms">
+      <div class="tc"><span class="k">What the inspection is</span>A thermal and visual record of what the rover's cameras saw from the ground on the day. Not a certified engineering assessment. A defective deliverable is re-inspected and re-issued at Aptics' cost.</div>
+      <div class="tc"><span class="k">Timing</span>Dates are estimates. Days lost to weather, plant conditions or unavailable areas do not count and extend the programme. No liquidated damages.</div>
+      <div class="tc"><span class="k">Liability and insurance</span>Each party's liability is capped at the contract price, or the insurance recoverable if higher; no liability for indirect loss. Aptics holds public liability and workers' compensation cover.</div>
+      <div class="tc"><span class="k">Payment</span>50% on signing, 50% when the rovers are commissioned on site. Mobilisation invoiced at cost plus 10%. 14-day terms. GST added.</div>
+      <div class="tc"><span class="k">What the site provides</span>Access and induction, an RCD-protected outlet near the docking point, secure storage, the exclusion register, as-built drawings and the KML string layout.</div>
+      <div class="tc"><span class="k">Equipment, IP and reports</span>Rovers, sensors and software stay Aptics' property. Quintas Energy may use the reports and imagery for any site purpose, including warranty and insurance claims.</div>
+      <div class="tc"><span class="k">Exclusions</span>Thermal and visual inspection only: no vegetation management, repairs, electrical isolation or switching, root-cause engineering or making claims. Any can be added as a variation.</div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2><span class="no">09</span>Why Aptics</h2>
+    <p>Autonomous thermal and visual inspection for utility-scale solar, sold as a service. Rovers do the repetitive, geolocated work under the panels, recording thermal and visual data in one pass. Coverage is tracked field by field and string by string, and each finding is rated and listed for your repair crew, ranked by priority.</p>
+    <figure class="aboutfig"><img src="robot-on-site.jpg" alt="Aptics ground rover on a solar site" loading="lazy"><figcaption>The Aptics ground rover on a solar site.</figcaption></figure>
+    <div class="stats">
+      <div><div class="k">Experience</div><div class="v">750MW+</div><p>of solar operations across the team<sup><a href="#fn1">1</a></sup></p></div>
+      <div><div class="k">More with less</div><div class="v">40%+</div><p>lower inspection operating cost<sup><a href="#fn1">1</a></sup></p></div>
+      <div><div class="k">Faster results</div><div class="v">65%+</div><p>faster fault identification<sup><a href="#fn1">1</a></sup></p></div>
+    </div>
+    <p class="fine" id="fn1"><sup>1</sup> Aptics estimates from the team's operating experience and internal modelling against manual inspection. Not a forecast of results at West Wyalong.</p>
+    <div class="eyebrow" style="margin-top:32px">The team</div>
+    <div class="team">
+      <div><img src="team-phillip-wagstaff.png" alt="Phillip Wagstaff" loading="lazy"><b>Phillip Wagstaff</b><span>Head of Commercial · your contact</span></div>
+      <div><img src="team-jonathan-green.png" alt="Jonathan Green" loading="lazy"><b>Jonathan Green</b><span>Founder &amp; Director · commercial and finance</span></div>
+      <div><img src="team-steven-ducat.png" alt="Steven Ducat" loading="lazy"><b>Steven Ducat</b><span>Founder &amp; Director · hardware and software</span></div>
+      <div><img src="team-bella-poll.png" alt="Bella Poll" loading="lazy"><b>Bella Poll</b><span>Associate</span></div>
+      <div><img src="team-dutliff-boshoff.png" alt="Dutliff Boshoff" loading="lazy"><b>Dutliff Boshoff</b><span>Data and Analytics Lead</span></div>
+      <div><img src="team-laurence-gonano.png" alt="Laurence Gonano" loading="lazy"><b>Laurence Gonano</b><span>Functional Safety Engineer</span></div>
+      <div><img src="team-samuel-wood.png" alt="Samuel Wood" loading="lazy"><b>Samuel Wood</b><span>Field Deployment Engineer</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="accept" id="accept">
+  <div class="wrap">
+    <h2>Prices subject to site visit</h2>
+    <p>Confirm the site visit on 16 December 2026 using the prepared email. Aptics then sends your price and contract details after the visit.</p>
+    <a class="btn dk noprint" id="mailbtn" href="mailto:phillip@aptics.energy?subject=West%20Wyalong%20Solar%20Farm%3A%20site%20visit%20and%20pricing&amp;body=Hi%20Phillip%2C%0A%0AQuintas%20Energy%20would%20like%20to%20confirm%20the%20site%20visit%20on%2016%20December%202026%20and%20receive%20pricing%20and%20contract%20details%20for%20West%20Wyalong%20Solar%20Farm%2C%20as%20set%20out%20in%20the%20Aptics%20proposal%20of%2010%20December%202026.%0A%0ASite%20documentation%20contact%3A%20%0A%0AKind%20regards%2C%0A">Email to confirm the site visit</a>
+    <p class="contact"><b>Phillip Wagstaff</b>, Head of Commercial, Aptics · +61 478 877 779 · <a href="mailto:phillip@aptics.energy">phillip@aptics.energy</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="aptics-full-lockup-color.png" alt="Aptics, Adaptive Cognition">
+    <p>Commercial in Confidence. Prepared for Quintas Energy by Aptics Aus Pty Ltd (ABN 38 701 578 207). Valid until <span class="tbc">to be confirmed</span> and not binding until a contract is signed. Prices in Australian dollars, excluding GST. Dates are estimates. Example imagery is from other sites. aptics.energy</p>
+  </div>
+</footer>
+</div>
+
+<script>
+(function(){
+  var SALT="9930b81a2fbd66d8";
+  var KEYHASH="99522550a6b69ccd12153d1e71b872ed6fb62e26de7c004e9eead1189c03e8bb";
+  var DOMAINS=["quintasenergy.com","aptics.energy"];
+  var KEY_B64="V1NUV1lTRi0xMjI2";
+  var g=function(id){return document.getElementById(id);};
+  function sha256(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){
+    return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0");}).join("");});}
+  function unlock(){g("gate").classList.add("hidden");g("page").classList.remove("hidden");
+    try{sessionStorage.setItem("aptics_west_wyalong_unlocked","1");}catch(e){}
+    window.scrollTo(0,0);window.dispatchEvent(new Event("scroll"));}
+  function tryKey(k,silent){return sha256(SALT+"|"+String(k||"").trim().toUpperCase()).then(function(h){
+    if(h===KEYHASH){unlock();return true;}
+    if(!silent)g("g-msg").textContent="That key doesn't match. Check your invitation link.";return false;});}
+  function autofill(){var d=((g("g-email").value||"").trim().toLowerCase().split("@")[1]||"");
+    if(d&&DOMAINS.indexOf(d)>=0){g("g-key").value=atob(KEY_B64);g("g-msg").textContent="Access code filled from your invitation.";}}
+  var urlKey=new URLSearchParams(location.search).get("key");
+  if(urlKey)g("g-key").value=urlKey.toUpperCase();
+  var done=false;try{done=sessionStorage.getItem("aptics_west_wyalong_unlocked")==="1";}catch(e){}
+  if(done)unlock();else if(urlKey)tryKey(urlKey,true);
+  ["input","change","blur"].forEach(function(ev){g("g-email").addEventListener(ev,autofill);});
+  g("g-go").addEventListener("click",function(){tryKey(g("g-key").value,false);});
+  g("g-key").addEventListener("keydown",function(e){if(e.key==="Enter")tryKey(g("g-key").value,false);});
+})();
+</script>
+</body>
+</html>
